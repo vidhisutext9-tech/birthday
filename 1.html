@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Happy Birthday Bestie</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            text-align: center;
+            background: black;
+            color: white;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            background: pink;
+            color: white;
+            cursor: pointer;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        img {
+            width: 250px;
+            border-radius: 20px;
+            margin: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Page 1 -->
+
+    <div class="page active" id="page1">
+
+        <h1>🎁 Click Here 🎁</h1>
+
+        <button onclick="nextPage(2)">Open</button>
+
+    </div>
+
+
+    <!-- Page 2 -->
+
+    <div class="page" id="page2">
+
+        <h1>Today is a very special day...</h1>
+
+        <button onclick="nextPage(3)">Enter</button>
+
+    </div>
+
+
+    <!-- Page 3 -->
+
+    <div class="page" id="page3">
+
+        <h1>🎂 Happy Birthday My Best Friend ❤️</h1>
+
+        <p>You are very special for me 💫</p>
+
+        <img src="photo1.jpg">
+
+        <img src="photo2.jpg">
+
+        <br><br>
+
+        <button onclick="nextPage(4)">Final Surprise 🎉</button>
+
+    </div>
+
+
+    <!-- Page 4 -->
+
+    <div class="page" id="page4">
+
+        <h1>🎊 Once Again Happy Birthday Bestie 🎊</h1>
+
+        <p>Stay happy always 😊</p>
+
+    </div>
+
+
+    <script>
+
+        function nextPage(page) {
+
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+            document.getElementById("page" + page).classList.add("active");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

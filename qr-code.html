@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise QR Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            padding: 2rem;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #FF1493;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #8A2BE2;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        #qrcode {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(45deg, #FF1493, #8A2BE2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .info {
+            background: rgba(255, 182, 193, 0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            color: #333;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .url-display {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            word-break: break-all;
+            font-size: 0.85rem;
+            color: #555;
+            font-family: monospace;
+        }
+
+        @media (max-width: 600px) {
+            .qr-container {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            button {
+                font-size: 0.9rem;
+                padding: 0.7rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="qr-container">
+        <h1>🎉 Birthday Surprise QR Code 🎉</h1>
+        <p class="subtitle">Share this QR code with your bestie!</p>
+        
+        <div id="qrcode"></div>
+        
+        <div class="url-display" id="url-display">
+            Loading URL...
+        </div>
+
+        <div class="button-group">
+            <button onclick="downloadQRCode()">📥 Download QR Code</button>
+            <button onclick="copyURL()">📋 Copy Link</button>
+            <button onclick="goBack()">← Back</button>
+        </div>
+
+        <div class="info">
+            <strong>How to use:</strong><br>
+            1. Download or screenshot this QR code<br>
+            2. Share it with your friend on WhatsApp, Messages, or any app<br>
+            3. They can scan it with their phone camera to open the surprise!
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        // Generate QR code
+        function generateQRCode() {
+            // Get the current page URL and replace it with the index.html
+            let baseURL = window.location.href;
+            baseURL = baseURL.replace('qr-code.html', 'index.html');
+            
+            // Display the URL
+            document.getElementById('url-display').textContent = baseURL;
+            
+            // Clear previous QR code
+            const qrcodeDiv = document.getElementById('qrcode');
+            qrcodeDiv.innerHTML = '';
+            
+            // Generate new QR code
+            new QRCode(qrcodeDiv, {
+                text: baseURL,
+                width: 300,
+                height: 300,
+                colorDark: "#FF1493",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        // Download QR Code as image
+        function downloadQRCode() {
+            const qrcodeElement = document.getElementById('qrcode').querySelector('canvas');
+            
+            if (qrcodeElement) {
+                const link = document.createElement('a');
+                link.href = qrcodeElement.toDataURL('image/png');
+                link.download = 'birthday-surprise-qrcode.png';
+                link.click();
+            } else {
+                alert('QR code not generated yet!');
+            }
+        }
+
+        // Copy URL to clipboard
+        function copyURL() {
+            const url = document.getElementById('url-display').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ Link copied to clipboard!');
+            }).catch(err => {
+                alert('Error copying to clipboard');
+            });
+        }
+
+        // Go back to main page
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Generate QR code when page loads
+        window.addEventListener('load', generateQRCode);
+    </script>
+</body>
+</html>
